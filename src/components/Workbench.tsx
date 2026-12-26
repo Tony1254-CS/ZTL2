@@ -554,6 +554,58 @@ export function Workbench({
         {/* TAB 1: PORTFOLIO */}
         {tab === 'portfolio' && (
           <div className="space-y-4">
+            {/* Executive Summary Strip */}
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  Contracted Spend
+                </div>
+                <div className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
+                  ${(analytics.totalContractedUsd / 1000).toLocaleString()}k
+                </div>
+                <div className="mt-0.5 text-xs text-slate-600">
+                  Across {analytics.contractedCount} contracted suppliers
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  Concentration (HHI)
+                </div>
+                <div className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
+                  {analytics.hhi.toLocaleString()}
+                </div>
+                <div className="mt-0.5 text-xs text-slate-600">
+                  Top 3 vendors: {analytics.topThreeSharePct}% of spend
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  Gate-Blocked Vendors
+                </div>
+                <div className="mt-1 font-mono text-2xl font-bold text-red-800 tabular-nums">
+                  {
+                    state.vendors.filter(
+                      (v) => latestAssessmentMap.get(v.id)?.recommendation === 'BLOCKED'
+                    ).length
+                  }
+                </div>
+                <div className="mt-0.5 text-xs text-slate-600">
+                  Hard gates prevent award or renewal
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  Open Tasks &amp; Escalations
+                </div>
+                <div className="mt-1 font-mono text-2xl font-bold text-amber-800 tabular-nums">
+                  {state.tasks.filter((t) => t.status !== 'done').length}
+                </div>
+                <div className="mt-0.5 text-xs text-slate-600">
+                  {state.tasks.filter((t) => t.escalated).length} escalated notice/expiry items
+                </div>
+              </div>
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4">
               <div>
                 <h1 className="text-lg font-bold text-slate-900">
