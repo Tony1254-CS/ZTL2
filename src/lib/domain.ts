@@ -435,6 +435,7 @@ export function buildInitialSeedState(): WorkspaceState {
       for (const c of v01Contras) {
         state.contradictions.push({
           ...c,
+          vendorId: 'V01',
           id: `CTR-V01-${c.questionId}`,
           vendorId: 'V01',
         });
