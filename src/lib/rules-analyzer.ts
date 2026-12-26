@@ -215,7 +215,7 @@ export function extractFindingsRulesMode(
       const isSlow = /\b(?:ten\s*\(?10\)?\s*business\s+days|10\s+business\s+days|14\s+days|best-effort)\b/i.test(sentence);
       tryAddClaim({
         questionId: 'Q4',
-        proposedGrade: is24h ? 'D' : isSlow ? 'P' : 'Needs review' in lower ? 'S' : 'S',
+        proposedGrade: is24h ? 'D' : isSlow ? 'P' : 'S',
         quote: sentence,
         certainty: is24h || isSlow ? 'High' : 'Needs review',
         reason: is24h
@@ -399,6 +399,7 @@ export function extractFindingsRulesMode(
 
 export interface ContradictionPair {
   id: string;
+  vendorId?: string;
   questionId: QuestionId;
   topic: string;
   severity: 'Critical' | 'High';
