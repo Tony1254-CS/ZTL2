@@ -193,31 +193,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Quick links */}
-        <section className="mt-8 rounded-lg border border-slate-200 bg-white p-5">
-          <h2 className="text-sm font-bold text-slate-900">Explore every surface</h2>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2 md:grid-cols-4">
-            {[
-              { href: '/demo-user', label: 'Open as Requester (/demo-user)', desc: 'New onboarding request ready' },
-              { href: '/demo-admin', label: 'Open as Admin (/demo-admin)', desc: 'Policy Lab, AI kill switch & rules' },
-              { href: '/features', label: '18 Feature Claims (/features)', desc: 'Every claim with Try-it link' },
-              { href: '/audit', label: 'Audit & Replay (/audit)', desc: 'Verify chain & tamper test' },
-              { href: '/data', label: 'Data & Egress (/data)', desc: '25 tables, FTS, classification' },
-              { href: '/security', label: 'Security & RLS (/security)', desc: 'Threat model & RBAC matrix' },
-              { href: '/architecture', label: 'Architecture (/architecture)', desc: 'Layer, agent & data-flow diagrams' },
-              { href: '/pitchdeck', label: 'Pitch Deck & ROI (/pitchdeck)', desc: '10 slides + editable ROI model' },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded border border-slate-200 bg-slate-50/70 p-3 transition-colors hover:border-teal-300 hover:bg-teal-50/40"
-              >
-                <div className="text-xs font-semibold text-slate-900">{item.label}</div>
-                <div className="mt-0.5 text-xs text-slate-600">{item.desc}</div>
-              </Link>
-            ))}
-          </div>
-        </section>
       </main>
     </div>
   );
