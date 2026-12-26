@@ -874,8 +874,8 @@ export function VendorDetailView({
               </div>
               <p className="mt-2 text-xs text-slate-800">
                 {decision.evidenceSigned
-                  ? `All 6 hard gates cleared and coverage (${assessment.coverage}%) meets the ${assessment.minCoverageRequired}% threshold.`
-                  : `Cannot sign: gates (${assessment.gates.join(', ') || 'none'}) or coverage (${assessment.coverage}% < ${assessment.minCoverageRequired}%) unresolved.`}
+                  ? `All 6 hard gates cleared and coverage (${assessment.coverage}%) meets the ${assessment.snapshot.minCoverageRequired}% threshold.`
+                  : `Cannot sign: gates (${assessment.gates.join(', ') || 'none'}) or coverage (${assessment.coverage}% < ${assessment.snapshot.minCoverageRequired}%) unresolved.`}
               </p>
             </div>
 
